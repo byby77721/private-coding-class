@@ -1,5 +1,5 @@
 // Ganti dengan URL Web App Apps Script setelah deployment.
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMT02TEx-R589paC-rYO9PMIKUPGMleb8Y9hhTvjhS5SySjQIyxixVEnQElJ9WlmBe/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyfZ_QzyxqxlxetglJGVaDafyKM16X-eCLJmQQuy_BZ0__IoC7UOd8ga8s3GER3porz/exec';
 
 const statusElement = document.getElementById('meeting-status');
 const linksElement = document.getElementById('meeting-links');
@@ -38,21 +38,22 @@ function loadMeetingLinks() {
 
     statusElement.textContent = '';
     links.forEach(function (item, index) {
-      const button = document.createElement('a');
+      const button = document.createElement('button');
+      button.type = 'button';
       button.className = 'join-button';
-      button.target = '_blank';
-      button.rel = 'noopener noreferrer';
       button.textContent = item.buttonText || 'Link ' + (index + 1);
       if (item.onMeeting === true) {
         button.classList.add('is-disabled');
+        button.disabled = true;
         button.setAttribute('aria-disabled', 'true');
-        button.tabIndex = -1;
         const badge = document.createElement('span');
         badge.className = 'meeting-badge';
         badge.textContent = 'On Meeting';
         button.appendChild(badge);
       } else {
-        button.href = item.url;
+        button.addEventListener('click', function () {
+          window.open(item.url, '_blank', 'noopener,noreferrer');
+        });
       }
       linksElement.appendChild(button);
     });
