@@ -1,5 +1,5 @@
 // Ganti dengan URL Web App Apps Script setelah deployment.
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyB3w5Mnb_4eEHOLhXPnxvNqdeRp4ETfuptxLcxuReKSocP7Sr_2zgYwuuIDHKbqxXI/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMT02TEx-R589paC-rYO9PMIKUPGMleb8Y9hhTvjhS5SySjQIyxixVEnQElJ9WlmBe/exec';
 
 const statusElement = document.getElementById('meeting-status');
 const linksElement = document.getElementById('meeting-links');
@@ -40,10 +40,20 @@ function loadMeetingLinks() {
     links.forEach(function (item, index) {
       const button = document.createElement('a');
       button.className = 'join-button';
-      button.href = item.url;
       button.target = '_blank';
       button.rel = 'noopener noreferrer';
       button.textContent = item.buttonText || 'Link ' + (index + 1);
+      if (item.onMeeting === true) {
+        button.classList.add('is-disabled');
+        button.setAttribute('aria-disabled', 'true');
+        button.tabIndex = -1;
+        const badge = document.createElement('span');
+        badge.className = 'meeting-badge';
+        badge.textContent = 'On Meeting';
+        button.appendChild(badge);
+      } else {
+        button.href = item.url;
+      }
       linksElement.appendChild(button);
     });
   };
