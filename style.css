@@ -161,6 +161,8 @@ h1 span { color: #b6c2ff; }
 .join-button::after { content: "↗"; font-size: 16px; }
 .join-button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(106, 218, 173, 0.24); filter: brightness(1.04); }
 .join-button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.join-button.is-disabled { gap: 9px; border-color: rgba(249, 190, 120, 0.35); background: linear-gradient(135deg, #354052, #293346); box-shadow: none; color: #c6d0df; cursor: not-allowed; filter: none; opacity: 0.82; pointer-events: none; transform: none; }
+.meeting-badge { display: inline-flex; min-height: 23px; align-items: center; padding: 0 8px; border: 1px solid rgba(255, 204, 141, 0.3); border-radius: 20px; background: rgba(117, 73, 34, 0.38); color: #ffd29d; font-size: 9px; font-weight: 750; letter-spacing: 0.04em; }
 
 .card-footer {
   margin: 22px 0 0;
