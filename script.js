@@ -1,6 +1,6 @@
 // URL Web App Apps Script. Gunakan URL dasar yang berakhir dengan /exec.
 // const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyfZ_QzyxqxlxetglJGVaDafyKM16X-eCLJmQQuy_BZ0__IoC7UOd8ga8s3GER3porz/exec';
-const APPS_SCRIPT_URL = 'https://white-bush-f143.byby77721.workers.dev/';
+const APPS_SCRIPT_URL = 'https://white-bush-f143.byby77721.workers.dev';
 
 const statusElement = document.getElementById('meeting-status');
 const linksElement = document.getElementById('meeting-links');
